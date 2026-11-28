@@ -2,663 +2,723 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Wealth With Sarode - Personalised financial guidance for your family's future.">
-  <meta name="theme-color" content="#082b55">
-  <title>Wealth With Sarode | Financial Guidance</title>
-  <style>
-    :root {
-      --navy: #082b55;
-      --navy2: #104477;
-      --gold: #f2c230;
-      --cream: #fff9df;
-      --white: #ffffff;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Wealth With Sarode - Personalised financial guidance for your family's future.">
+<meta name="theme-color" content="#082b55">
+<title>Wealth With Sarode | Financial Guidance</title>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+:root {
+  --navy:#082b55;
+  --navy2:#104477;
+  --gold:#f2c230;
+  --cream:#fff9df;
+  --white:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  font-family:Arial,sans-serif;
+  background:#fffdf3;
+  color:var(--navy);
+  line-height:1.6;
+}
+a{text-decoration:none}
+.container{width:min(1120px,92%);margin:auto}
 
-    html {
-      scroll-behavior: smooth;
-    }
+header{
+  background:var(--navy);
+  padding:15px 0;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.nav-wrap{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.brand{
+  color:var(--gold);
+  font-size:23px;
+  font-weight:800;
+  white-space:nowrap;
+}
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;font-weight:600}
+nav a:hover{color:var(--gold)}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #fffdf3;
-      color: var(--navy);
-      line-height: 1.6;
-    }
+.language-select{
+  background:white;
+  color:var(--navy);
+  border:2px solid var(--gold);
+  border-radius:8px;
+  padding:9px 12px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
 
-    a {
-      text-decoration: none;
-    }
+.hero{
+  background:linear-gradient(120deg,var(--navy),var(--navy2));
+  color:white;
+  padding:85px 0;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:45px;
+}
+.eyebrow{
+  color:var(--gold);
+  font-weight:bold;
+  letter-spacing:1px;
+}
+h1{
+  font-size:clamp(34px,5vw,58px);
+  line-height:1.15;
+  margin:18px 0;
+}
+h1 span{color:var(--gold)}
+.hero-text{
+  font-size:18px;
+  max-width:620px;
+  color:#e5edf7;
+}
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin:28px 0;
+}
+.btn{
+  display:inline-block;
+  padding:13px 22px;
+  border-radius:8px;
+  font-weight:bold;
+}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-outline{border:1px solid white;color:white}
+.trust-row{
+  display:flex;
+  gap:25px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+.trust-item strong{
+  display:block;
+  color:var(--gold);
+  font-size:24px;
+}
+.trust-item span{font-size:13px;color:#e5edf7}
 
-    .container {
-      width: min(1120px, 92%);
-      margin: auto;
-    }
+.advisor-photo-wrap{
+  background:white;
+  padding:12px;
+  border-radius:22px;
+  max-width:390px;
+  margin:auto;
+  box-shadow:0 20px 50px #0005;
+}
+.advisor-photo{
+  width:100%;
+  height:440px;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+  border-radius:15px;
+}
 
-    header {
-      background: var(--navy);
-      padding: 16px 0;
-    }
+.ticker{
+  background:var(--gold);
+  color:var(--navy);
+  padding:13px;
+  text-align:center;
+  font-weight:bold;
+}
+section.content-section{padding:75px 0}
+.section-heading{
+  text-align:center;
+  max-width:720px;
+  margin:0 auto 38px;
+}
+.section-tag{
+  color:#a47a00;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+h2{
+  font-size:clamp(28px,4vw,40px);
+  line-height:1.2;
+  margin:12px 0;
+}
+.plans-grid,.process-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.plan-card,.process-card{
+  background:white;
+  border:1px solid #eee4c2;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 8px 25px #082b5510;
+}
+.plan-card img{
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  display:block;
+}
+.card-content{padding:22px}
+.card-content h3,.process-card h3{margin-bottom:10px}
+.card-content a{
+  display:inline-block;
+  margin-top:14px;
+  color:#946c00;
+  font-weight:bold;
+}
+.about-section{background:#fff5c9}
+.about-grid{
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  align-items:center;
+  gap:45px;
+}
+.about-grid img{
+  width:100%;
+  max-height:420px;
+  object-fit:cover;
+  border-radius:20px;
+}
+.about-copy p{margin:18px 0}
+.feature-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:25px;
+  margin:25px 0;
+}
+.feature-list strong{
+  display:block;
+  font-size:23px;
+  color:#946c00;
+}
+.process-card{padding:25px}
+.process-number{
+  color:#a47a00;
+  font-size:28px;
+  font-weight:bold;
+}
+.enquiry-section{
+  background:var(--navy);
+  color:white;
+}
+.enquiry-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:start;
+}
+.enquiry-grid p{margin:15px 0}
+.contact-details a{color:var(--gold)}
+form{
+  background:white;
+  color:var(--navy);
+  padding:28px;
+  border-radius:16px;
+}
+form label{
+  display:block;
+  font-weight:bold;
+  margin:13px 0 5px;
+}
+form input,form select,form textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #d5dce5;
+  border-radius:7px;
+  font:inherit;
+}
+form button{
+  border:0;
+  cursor:pointer;
+  margin-top:18px;
+  font-size:16px;
+}
+footer{
+  background:#061c36;
+  color:white;
+  padding:35px 0;
+  text-align:center;
+}
+.footer-disclaimer{
+  font-size:12px;
+  color:#cbd5e1;
+  margin-top:15px;
+}
+.floating-wa{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#20b85a;
+  color:white;
+  padding:13px 18px;
+  border-radius:30px;
+  font-weight:bold;
+  box-shadow:0 5px 18px #0003;
+  z-index:10;
+}
 
-    .nav-wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .brand {
-      color: var(--gold);
-      font-size: 23px;
-      font-weight: 800;
-    }
-
-    nav {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: white;
-      font-weight: 600;
-    }
-
-    .hero {
-      background: linear-gradient(120deg, var(--navy), var(--navy2));
-      color: white;
-      padding: 85px 0;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      align-items: center;
-      gap: 45px;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    h1 {
-      font-size: clamp(34px, 5vw, 58px);
-      line-height: 1.15;
-      margin: 18px 0;
-    }
-
-    h1 span {
-      color: var(--gold);
-    }
-
-    .hero-text {
-      font-size: 18px;
-      max-width: 620px;
-      color: #e5edf7;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin: 28px 0;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 22px;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: var(--navy);
-    }
-
-    .btn-outline {
-      border: 1px solid white;
-      color: white;
-    }
-
-    .trust-row {
-      display: flex;
-      gap: 25px;
-      flex-wrap: wrap;
-      margin-top: 30px;
-    }
-
-    .trust-item strong {
-      display: block;
-      color: var(--gold);
-      font-size: 24px;
-    }
-
-    .trust-item span {
-      font-size: 13px;
-      color: #e5edf7;
-    }
-
-    .advisor-photo-wrap {
-      background: white;
-      padding: 12px;
-      border-radius: 22px;
-      max-width: 390px;
-      margin: auto;
-      box-shadow: 0 20px 50px #0005;
-    }
-
-    .advisor-photo {
-      width: 100%;
-      height: 440px;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      border-radius: 15px;
-    }
-
-    .ticker {
-      background: var(--gold);
-      color: var(--navy);
-      padding: 13px;
-      text-align: center;
-      font-weight: bold;
-    }
-
-    section.content-section {
-      padding: 75px 0;
-    }
-
-    .section-heading {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 38px;
-    }
-
-    .section-tag {
-      color: #a47a00;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
-
-    h2 {
-      font-size: clamp(28px, 4vw, 40px);
-      line-height: 1.2;
-      margin: 12px 0;
-    }
-
-    .plans-grid,
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .plan-card,
-    .process-card {
-      background: white;
-      border: 1px solid #eee4c2;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 8px 25px #082b5510;
-    }
-
-    .plan-card img {
-      width: 100%;
-      height: 210px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-content {
-      padding: 22px;
-    }
-
-    .card-content h3,
-    .process-card h3 {
-      margin-bottom: 10px;
-    }
-
-    .card-content a {
-      display: inline-block;
-      margin-top: 14px;
-      color: #946c00;
-      font-weight: bold;
-    }
-
-    .about-section {
-      background: #fff5c9;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      align-items: center;
-      gap: 45px;
-    }
-
-    .about-grid img {
-      width: 100%;
-      max-height: 420px;
-      object-fit: cover;
-      border-radius: 20px;
-    }
-
-    .about-copy p {
-      margin: 18px 0;
-    }
-
-    .feature-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 25px;
-      margin: 25px 0;
-    }
-
-    .feature-list strong {
-      display: block;
-      font-size: 23px;
-      color: #946c00;
-    }
-
-    .process-card {
-      padding: 25px;
-    }
-
-    .process-number {
-      color: #a47a00;
-      font-size: 28px;
-      font-weight: bold;
-    }
-
-    .enquiry-section {
-      background: var(--navy);
-      color: white;
-    }
-
-    .enquiry-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: start;
-    }
-
-    .enquiry-grid p {
-      margin: 15px 0;
-    }
-
-    .contact-details a {
-      color: var(--gold);
-    }
-
-    form {
-      background: white;
-      color: var(--navy);
-      padding: 28px;
-      border-radius: 16px;
-    }
-
-    form label {
-      display: block;
-      font-weight: bold;
-      margin: 13px 0 5px;
-    }
-
-    form input,
-    form select,
-    form textarea {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #d5dce5;
-      border-radius: 7px;
-      font: inherit;
-    }
-
-    form button {
-      border: 0;
-      cursor: pointer;
-      margin-top: 18px;
-      font-size: 16px;
-    }
-
-    footer {
-      background: #061c36;
-      color: white;
-      padding: 35px 0;
-      text-align: center;
-    }
-
-    .footer-disclaimer {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-top: 15px;
-    }
-
-    .floating-wa {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #20b85a;
-      color: white;
-      padding: 13px 18px;
-      border-radius: 30px;
-      font-weight: bold;
-      box-shadow: 0 5px 18px #0003;
-      z-index: 10;
-    }
-
-    @media (max-width: 760px) {
-      .nav-wrap {
-        flex-direction: column;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 13px;
-      }
-
-      .hero-grid,
-      .about-grid,
-      .enquiry-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 55px 0;
-      }
-
-      .hero-copy {
-        text-align: center;
-      }
-
-      .hero-actions,
-      .trust-row {
-        justify-content: center;
-      }
-
-      .plans-grid,
-      .process-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .advisor-photo {
-        height: 380px;
-      }
-    }
-  </style>
+@media(max-width:900px){
+  .nav-wrap{flex-direction:column}
+  .nav-right{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:760px){
+  .nav-right{flex-direction:column;gap:12px}
+  nav{justify-content:center;gap:13px}
+  .hero-grid,.about-grid,.enquiry-grid{grid-template-columns:1fr}
+  .hero{padding:55px 0}
+  .hero-copy{text-align:center}
+  .hero-actions,.trust-row{justify-content:center}
+  .plans-grid,.process-grid{grid-template-columns:1fr}
+  .advisor-photo{height:380px}
+  section.content-section{padding:55px 0}
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="container nav-wrap">
-      <a href="#home" class="brand">WEALTH WITH SARODE</a>
-      <nav>
-        <a href="#plans">Plans</a>
-        <a href="#about">About</a>
-        <a href="#process">How It Works</a>
-        <a href="#enquiry">Contact</a>
-      </nav>
-    </div>
-  </header>
+<header>
+<div class="container nav-wrap">
+  <a href="#home" class="brand">WEALTH WITH SARODE</a>
 
-  <main id="home">
+  <div class="nav-right">
+    <nav>
+      <a href="#plans" data-i18n="navPlans">योजनाएँ</a>
+      <a href="#about" data-i18n="navAbout">हमारे बारे में</a>
+      <a href="#process" data-i18n="navProcess">प्रक्रिया</a>
+      <a href="#enquiry" data-i18n="navContact">संपर्क</a>
+    </nav>
 
-    <section class="hero">
-      <div class="container hero-grid">
+    <select id="languageSelect" class="language-select" aria-label="Choose language">
+      <option value="en">English</option>
+      <option value="mr">मराठी</option>
+      <option value="hi" selected>हिंदी</option>
+    </select>
+  </div>
+</div>
+</header>
 
-        <div class="hero-copy">
-          <span class="eyebrow">YOUR FAMILY. YOUR FUTURE. OUR GUIDANCE.</span>
+<main id="home">
 
-          <h1>
-            आपके परिवार के भविष्य की
-            <span>सही Financial Planning</span>
-          </h1>
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-copy">
 
-          <p class="hero-text">
-            परिवार की सुरक्षा, बच्चों का भविष्य, रिटायरमेंट और
-            संपत्ति निर्माण के लिए व्यक्तिगत वित्तीय मार्गदर्शन।
-          </p>
+<span class="eyebrow" data-i18n="eyebrow">आपका परिवार। आपका भविष्य। हमारा मार्गदर्शन।</span>
 
-          <div class="hero-actions">
-            <a href="#enquiry" class="btn btn-gold">Free Consultation</a>
-            <a href="https://wa.me/918080185241" class="btn btn-outline" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
-          </div>
+<h1>
+<span data-i18n="heroLine1">आपके परिवार के भविष्य की</span>
+<br>
+<span data-i18n="heroLine2">सही वित्तीय योजना</span>
+</h1>
 
-          <div class="trust-row">
-            <div class="trust-item">
-              <strong>480+</strong>
-              <span>Families Guided</span>
-            </div>
-            <div class="trust-item">
-              <strong>100%</strong>
-              <span>Claim Record</span>
-            </div>
-            <div class="trust-item">
-              <strong>6 Years</strong>
-              <span>Experience</span>
-            </div>
-          </div>
-        </div>
+<p class="hero-text" data-i18n="heroText">
+परिवार की सुरक्षा, बच्चों का भविष्य, रिटायरमेंट और संपत्ति निर्माण के लिए व्यक्तिगत वित्तीय मार्गदर्शन।
+</p>
 
-        <div class="advisor-photo-wrap">
-          <img src="lic.png" alt="Wealth With Sarode Advisor" class="advisor-photo">
-        </div>
+<div class="hero-actions">
+<a href="#enquiry" class="btn btn-gold" data-i18n="consultation">मुफ़्त परामर्श</a>
+<a href="https://wa.me/918080185241" class="btn btn-outline" target="_blank" rel="noopener noreferrer" data-i18n="whatsapp">WhatsApp पर संपर्क करें</a>
+</div>
 
-      </div>
-    </section>
+<div class="trust-row">
+<div class="trust-item">
+<strong>480+</strong>
+<span data-i18n="families">परिवारों को मार्गदर्शन</span>
+</div>
+<div class="trust-item">
+<strong>100%</strong>
+<span data-i18n="claims">क्लेम रिकॉर्ड*</span>
+</div>
+<div class="trust-item">
+<strong>6 Years</strong>
+<span data-i18n="experience">वर्षों का अनुभव</span>
+</div>
+</div>
 
-    <div class="ticker">
-      Family Protection • Child Future Planning • Retirement Planning • Wealth Creation
-    </div>
+<p style="font-size:11px;color:#d9e4f0;margin-top:10px" data-i18n="claimNote">
+*यह सलाहकार द्वारा बताया गया पिछला क्लेम रिकॉर्ड है; भविष्य में क्लेम मिलने की गारंटी नहीं।
+</p>
+</div>
 
-    <section class="content-section" id="plans">
-      <div class="container">
+<div class="advisor-photo-wrap">
+<img src="lic.png" alt="Wealth With Sarode Advisor" class="advisor-photo">
+</div>
+</div>
+</section>
 
-        <div class="section-heading">
-          <span class="section-tag">OUR FOCUS</span>
-          <h2>Financial Solutions for Every Life Stage</h2>
-          <p>आपके जीवन के हर महत्वपूर्ण लक्ष्य के लिए व्यक्तिगत वित्तीय मार्गदर्शन।</p>
-        </div>
+<div class="ticker" data-i18n="ticker">
+परिवार की सुरक्षा • बच्चों का भविष्य • रिटायरमेंट योजना • संपत्ति निर्माण
+</div>
 
-        <div class="plans-grid">
+<section class="content-section" id="plans">
+<div class="container">
 
-          <article class="plan-card">
-            <img src="assets/family-protection.png" alt="Family Protection" loading="lazy">
-            <div class="card-content">
-              <h3>Family Protection</h3>
-              <p>Personal guidance for your family protection and insurance needs.</p>
-              <a href="#enquiry">Discuss this plan →</a>
-            </div>
-          </article>
+<div class="section-heading">
+<span class="section-tag" data-i18n="focus">हमारा उद्देश्य</span>
+<h2 data-i18n="plansTitle">जीवन के हर पड़ाव के लिए वित्तीय समाधान</h2>
+<p data-i18n="plansIntro">आपके जीवन के हर महत्वपूर्ण लक्ष्य के लिए व्यक्तिगत वित्तीय मार्गदर्शन।</p>
+</div>
 
-          <article class="plan-card">
-            <img src="assets/child-future.png" alt="Child Future Planning" loading="lazy">
-            <div class="card-content">
-              <h3>Child Future Planning</h3>
-              <p>Plan ahead for your child's education and important future milestones.</p>
-              <a href="#enquiry">Discuss this plan →</a>
-            </div>
-          </article>
+<div class="plans-grid">
 
-          <article class="plan-card">
-            <img src="assets/retirement.png" alt="Retirement Planning" loading="lazy">
-            <div class="card-content">
-              <h3>Retirement Planning</h3>
-              <p>Prepare for your retirement with thoughtful financial planning.</p>
-              <a href="#enquiry">Discuss this plan →</a>
-            </div>
-          </article>
+<article class="plan-card">
+<img src="assets/family-protection.png" alt="Family Protection" loading="lazy">
+<div class="card-content">
+<h3 data-i18n="familyTitle">परिवार की सुरक्षा</h3>
+<p data-i18n="familyText">आपके परिवार की सुरक्षा और बीमा संबंधी जरूरतों के लिए व्यक्तिगत मार्गदर्शन।</p>
+<a href="#enquiry" data-i18n="discuss">इस योजना पर चर्चा करें →</a>
+</div>
+</article>
 
-          <article class="plan-card">
-            <img src="assets/wealth-creation.png" alt="Wealth Creation" loading="lazy">
-            <div class="card-content">
-              <h3>Wealth Creation</h3>
-              <p>Explore financial planning options for your long-term goals.</p>
-              <a href="#enquiry">Discuss this plan →</a>
-            </div>
-          </article>
+<article class="plan-card">
+<img src="assets/child-future.png" alt="Child Future Planning" loading="lazy">
+<div class="card-content">
+<h3 data-i18n="childTitle">बच्चों के भविष्य की योजना</h3>
+<p data-i18n="childText">बच्चों की शिक्षा और भविष्य के महत्वपूर्ण लक्ष्यों के लिए पहले से योजना बनाएं।</p>
+<a href="#enquiry" data-i18n="discuss">इस योजना पर चर्चा करें →</a>
+</div>
+</article>
 
-          <article class="plan-card">
-            <img src="assets/special-income.png" alt="Special Income Planning" loading="lazy">
-            <div class="card-content">
-              <h3>Special Income Planning</h3>
-              <p>Understand income planning options based on your financial needs.</p>
-              <a href="#enquiry">Discuss this plan →</a>
-            </div>
-          </article>
+<article class="plan-card">
+<img src="assets/retirement.png" alt="Retirement Planning" loading="lazy">
+<div class="card-content">
+<h3 data-i18n="retirementTitle">रिटायरमेंट योजना</h3>
+<p data-i18n="retirementText">सोच-समझकर बनाई गई वित्तीय योजना के साथ रिटायरमेंट की तैयारी करें।</p>
+<a href="#enquiry" data-i18n="discuss">इस योजना पर चर्चा करें →</a>
+</div>
+</article>
 
-        </div>
-      </div>
-    </section>
+<article class="plan-card">
+<img src="assets/wealth-creation.png" alt="Wealth Creation" loading="lazy">
+<div class="card-content">
+<h3 data-i18n="wealthTitle">संपत्ति निर्माण</h3>
+<p data-i18n="wealthText">अपने दीर्घकालीन लक्ष्यों के लिए वित्तीय योजना के विकल्प समझें।</p>
+<a href="#enquiry" data-i18n="discuss">इस योजना पर चर्चा करें →</a>
+</div>
+</article>
 
-    <section class="content-section about-section" id="about">
-      <div class="container about-grid">
+<article class="plan-card">
+<img src="assets/special-income.png" alt="Special Income Planning" loading="lazy">
+<div class="card-content">
+<h3 data-i18n="incomeTitle">विशेष आय योजना</h3>
+<p data-i18n="incomeText">अपनी वित्तीय जरूरतों के अनुसार आय योजना के विकल्प समझें।</p>
+<a href="#enquiry" data-i18n="discuss">इस योजना पर चर्चा करें →</a>
+</div>
+</article>
 
-        <div>
-          <img src="assets/advisor.jpg" alt="Wealth With Sarode Advisor" loading="lazy">
-        </div>
+</div>
+</div>
+</section>
 
-        <div class="about-copy">
-          <span class="section-tag">MEET YOUR ADVISOR</span>
-          <h2>Financial Planning with Personal Guidance</h2>
-          <p>
-            Wealth With Sarode का उद्देश्य परिवारों को उनके वित्तीय
-            लक्ष्यों को समझने और उपयुक्त योजनाओं के बारे में जानकारी
-            प्राप्त करने में मदद करना है।
-          </p>
+<section class="content-section about-section" id="about">
+<div class="container about-grid">
 
-          <div class="feature-list">
-            <div>
-              <strong>480+</strong>
-              <span>Families Guided</span>
-            </div>
-            <div>
-              <strong>100%</strong>
-              <span>Claim Record</span>
-            </div>
-            <div>
-              <strong>6 Years</strong>
-              <span>Experience</span>
-            </div>
-          </div>
+<div>
+<img src="assets/advisor.jpg" alt="Wealth With Sarode Advisor" loading="lazy">
+</div>
 
-          <a href="#enquiry" class="btn btn-gold">Get Personal Guidance →</a>
-        </div>
+<div class="about-copy">
+<span class="section-tag" data-i18n="meetAdvisor">अपने सलाहकार से मिलें</span>
+<h2 data-i18n="aboutTitle">व्यक्तिगत मार्गदर्शन के साथ वित्तीय योजना</h2>
 
-      </div>
-    </section>
+<p data-i18n="aboutText">
+Wealth With Sarode का उद्देश्य परिवारों को उनके वित्तीय लक्ष्यों को समझने और उपयुक्त योजना विकल्पों की जानकारी प्राप्त करने में मदद करना है।
+</p>
 
-    <section class="content-section" id="process">
-      <div class="container">
+<div class="feature-list">
+<div><strong>480+</strong><span data-i18n="families">परिवारों को मार्गदर्शन</span></div>
+<div><strong>100%</strong><span data-i18n="claims">क्लेम रिकॉर्ड*</span></div>
+<div><strong>6 Years</strong><span data-i18n="experience">वर्षों का अनुभव</span></div>
+</div>
 
-        <div class="section-heading">
-          <span class="section-tag">SIMPLE PROCESS</span>
-          <h2>Your Financial Planning Journey</h2>
-          <p>सही योजना समझने और चुनने के लिए आसान प्रक्रिया।</p>
-        </div>
+<a href="#enquiry" class="btn btn-gold" data-i18n="personalGuidance">व्यक्तिगत मार्गदर्शन प्राप्त करें →</a>
+</div>
+</div>
+</section>
 
-        <div class="process-grid">
+<section class="content-section" id="process">
+<div class="container">
 
-          <div class="process-card">
-            <span class="process-number">01</span>
-            <h3>Share Your Goals</h3>
-            <p>अपनी जरूरतों और भविष्य के वित्तीय लक्ष्यों के बारे में बताएं।</p>
-          </div>
+<div class="section-heading">
+<span class="section-tag" data-i18n="simpleProcess">आसान प्रक्रिया</span>
+<h2 data-i18n="journeyTitle">आपकी वित्तीय योजना का सफर</h2>
+<p data-i18n="journeyIntro">विकल्पों को समझने और सोच-समझकर निर्णय लेने की आसान प्रक्रिया।</p>
+</div>
 
-          <div class="process-card">
-            <span class="process-number">02</span>
-            <h3>Understand Your Options</h3>
-            <p>उपलब्ध विकल्पों और उनकी विशेषताओं को समझें।</p>
-          </div>
+<div class="process-grid">
 
-          <div class="process-card">
-            <span class="process-number">03</span>
-            <h3>Make an Informed Choice</h3>
-            <p>अपनी जरूरतों के अनुसार सोच-समझकर निर्णय लें।</p>
-          </div>
+<div class="process-card">
+<span class="process-number">01</span>
+<h3 data-i18n="step1Title">अपने लक्ष्य बताएं</h3>
+<p data-i18n="step1Text">अपनी जरूरतों और भविष्य के वित्तीय लक्ष्यों के बारे में बताएं।</p>
+</div>
 
-        </div>
-      </div>
-    </section>
+<div class="process-card">
+<span class="process-number">02</span>
+<h3 data-i18n="step2Title">विकल्पों को समझें</h3>
+<p data-i18n="step2Text">उपलब्ध विकल्पों और उनकी विशेषताओं को समझें।</p>
+</div>
 
-    <section class="content-section enquiry-section" id="enquiry">
-      <div class="container enquiry-grid">
+<div class="process-card">
+<span class="process-number">03</span>
+<h3 data-i18n="step3Title">सोच-समझकर निर्णय लें</h3>
+<p data-i18n="step3Text">अपनी जरूरतों के अनुसार विचार करके निर्णय लें।</p>
+</div>
 
-        <div>
-          <span class="section-tag">GET IN TOUCH</span>
-          <h2>Let's Plan Your Financial Future</h2>
-          <p>अपनी जरूरत बताएं। हम आपसे संपर्क करके आपकी वित्तीय योजना पर चर्चा करेंगे।</p>
+</div>
+</div>
+</section>
 
-          <div class="contact-details">
-            <p><strong>Phone:</strong> <a href="tel:+918080185241">8080185241</a></p>
-            <p><strong>WhatsApp:</strong> <a href="https://wa.me/918080185241" target="_blank" rel="noopener noreferrer">Chat with us</a></p>
-          </div>
-        </div>
+<section class="content-section enquiry-section" id="enquiry">
+<div class="container enquiry-grid">
 
-        <form id="leadForm">
-          <h3>Request a Consultation</h3>
+<div>
+<span class="section-tag" data-i18n="getInTouch">संपर्क करें</span>
+<h2 data-i18n="contactTitle">आइए, आपके वित्तीय भविष्य की योजना बनाएं</h2>
+<p data-i18n="contactIntro">अपनी जरूरत बताएं। हम आपसे संपर्क करके आपकी वित्तीय योजना पर चर्चा करेंगे।</p>
 
-          <label for="name">Full Name</label>
-          <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+<div class="contact-details">
+<p><strong data-i18n="phoneLabel">फ़ोन:</strong> <a href="tel:+918080185241">8080185241</a></p>
+<p><strong>WhatsApp:</strong> <a href="https://wa.me/918080185241" target="_blank" rel="noopener noreferrer" data-i18n="chatWithUs">हमसे चैट करें</a></p>
+</div>
+</div>
 
-          <label for="phone">Mobile Number</label>
-          <input type="tel" id="phone" name="phone" placeholder="10 digit mobile number" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required>
+<form id="leadForm">
+<h3 data-i18n="requestConsultation">परामर्श का अनुरोध करें</h3>
 
-          <label for="plan">Interested In</label>
-          <select id="plan" name="plan" required>
-            <option value="">Select a plan</option>
-            <option value="Family Protection">Family Protection</option>
-            <option value="Child Future Planning">Child Future Planning</option>
-            <option value="Retirement Planning">Retirement Planning</option>
-            <option value="Wealth Creation">Wealth Creation</option>
-            <option value="Special Income Planning">Special Income Planning</option>
-            <option value="Other">Other</option>
-          </select>
+<label for="name" data-i18n="fullName">पूरा नाम</label>
+<input type="text" id="name" name="name" placeholder="अपना पूरा नाम लिखें" data-i18n-placeholder="namePlaceholder" required>
 
-          <label for="message">Your Message</label>
-          <textarea id="message" name="message" rows="4" placeholder="Tell us about your requirements"></textarea>
+<label for="phone" data-i18n="mobileNumber">मोबाइल नंबर</label>
+<input type="tel" id="phone" name="phone" placeholder="10 अंकों का मोबाइल नंबर" data-i18n-placeholder="phonePlaceholder" pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required>
 
-          <button type="submit" class="btn btn-gold">Submit Enquiry</button>
-          <p id="formStatus" role="status" aria-live="polite"></p>
-        </form>
+<label for="plan" data-i18n="interestedIn">आप किसमें रुचि रखते हैं</label>
+<select id="plan" name="plan" required>
+<option value="" data-i18n="selectPlan">योजना चुनें</option>
+<option value="Family Protection" data-i18n="familyTitle">परिवार की सुरक्षा</option>
+<option value="Child Future Planning" data-i18n="childTitle">बच्चों के भविष्य की योजना</option>
+<option value="Retirement Planning" data-i18n="retirementTitle">रिटायरमेंट योजना</option>
+<option value="Wealth Creation" data-i18n="wealthTitle">संपत्ति निर्माण</option>
+<option value="Special Income Planning" data-i18n="incomeTitle">विशेष आय योजना</option>
+<option value="Other" data-i18n="other">अन्य</option>
+</select>
 
-      </div>
-    </section>
+<label for="message" data-i18n="yourMessage">आपका संदेश</label>
+<textarea id="message" name="message" rows="4" placeholder="अपनी जरूरत के बारे में बताएं" data-i18n-placeholder="messagePlaceholder"></textarea>
 
-  </main>
+<button type="submit" class="btn btn-gold" data-i18n="submitEnquiry">पूछताछ भेजें</button>
+<p id="formStatus" role="status" aria-live="polite"></p>
+</form>
 
-  <footer>
-    <div class="container">
-      <h3>WEALTH WITH SARODE</h3>
-      <p>Personalised Financial Guidance for Your Family's Future.</p>
-      <p>Phone: <a href="tel:+918080185241" style="color:#f2c230">8080185241</a></p>
+</div>
+</section>
+</main>
 
-      <p class="footer-disclaimer">
-        Wealth With Sarode is an independent financial guidance presence
-        and is not the official website of LIC. Insurance products are
-        subject to applicable policy terms and conditions.
-      </p>
+<footer>
+<div class="container">
+<h3>WEALTH WITH SARODE</h3>
+<p data-i18n="footerLine">आपके परिवार के भविष्य के लिए व्यक्तिगत वित्तीय मार्गदर्शन।</p>
+<p><span data-i18n="phoneLabel">फ़ोन:</span> <a href="tel:+918080185241" style="color:#f2c230">8080185241</a></p>
+<p class="footer-disclaimer" data-i18n="disclaimer">
+Wealth With Sarode एक स्वतंत्र वित्तीय मार्गदर्शन सेवा है और LIC की आधिकारिक वेबसाइट नहीं है। बीमा उत्पाद लागू पॉलिसी नियमों और शर्तों के अधीन हैं।
+</p>
+<p style="margin-top:20px">© <span id="year">2026</span> Wealth With Sarode. <span data-i18n="rights">सर्वाधिकार सुरक्षित।</span></p>
+</div>
+</footer>
 
-      <p style="margin-top:20px">
-        © <span id="year">2026</span> Wealth With Sarode. All Rights Reserved.
-      </p>
-    </div>
-  </footer>
+<a href="https://wa.me/918080185241" class="floating-wa" target="_blank" rel="noopener noreferrer" data-i18n="whatsapp" aria-label="WhatsApp">WhatsApp</a>
 
-  <a href="https://wa.me/918080185241" class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-    WhatsApp
-  </a>
+<script>
+const translations = {
+en:{
+navPlans:"Plans",navAbout:"About",navProcess:"How It Works",navContact:"Contact",
+eyebrow:"YOUR FAMILY. YOUR FUTURE. OUR GUIDANCE.",
+heroLine1:"The right future for your family starts with",heroLine2:"the right Financial Planning",
+heroText:"Personalised financial guidance for family protection, your children's future, retirement and long-term wealth creation.",
+consultation:"Free Consultation",whatsapp:"WhatsApp Us",
+families:"Families Guided",claims:"Claim Record*",experience:"Years of Experience",
+claimNote:"*Historical claim record stated by the advisor; not a guarantee of future claim outcomes.",
+ticker:"Family Protection • Child Future Planning • Retirement Planning • Wealth Creation",
+focus:"OUR FOCUS",plansTitle:"Financial Solutions for Every Life Stage",
+plansIntro:"Personalised financial guidance for every important goal in your life.",
+familyTitle:"Family Protection",familyText:"Personal guidance for your family protection and insurance needs.",
+childTitle:"Child Future Planning",childText:"Plan ahead for your child's education and important future milestones.",
+retirementTitle:"Retirement Planning",retirementText:"Prepare for your retirement with thoughtful financial planning.",
+wealthTitle:"Wealth Creation",wealthText:"Explore financial planning options for your long-term goals.",
+incomeTitle:"Special Income Planning",incomeText:"Understand income planning options based on your financial needs.",
+discuss:"Discuss this plan →",meetAdvisor:"MEET YOUR ADVISOR",
+aboutTitle:"Financial Planning with Personal Guidance",
+aboutText:"Wealth With Sarode aims to help families understand their financial goals and learn about suitable planning options.",
+personalGuidance:"Get Personal Guidance →",simpleProcess:"SIMPLE PROCESS",
+journeyTitle:"Your Financial Planning Journey",
+journeyIntro:"A simple process to understand your options and make an informed choice.",
+step1Title:"Share Your Goals",step1Text:"Tell us about your needs and future financial goals.",
+step2Title:"Understand Your Options",step2Text:"Explore the available options and understand their features.",
+step3Title:"Make an Informed Choice",step3Text:"Make a considered decision based on your needs.",
+getInTouch:"GET IN TOUCH",contactTitle:"Let's Plan Your Financial Future",
+contactIntro:"Tell us what you need. We will contact you to discuss your financial planning requirements.",
+phoneLabel:"Phone:",chatWithUs:"Chat with us",
+requestConsultation:"Request a Consultation",fullName:"Full Name",
+namePlaceholder:"Enter your full name",mobileNumber:"Mobile Number",
+phonePlaceholder:"10 digit mobile number",interestedIn:"Interested In",
+selectPlan:"Select a plan",other:"Other",yourMessage:"Your Message",
+messagePlaceholder:"Tell us about your requirements",submitEnquiry:"Submit Enquiry",
+footerLine:"Personalised Financial Guidance for Your Family's Future.",
+disclaimer:"Wealth With Sarode is an independent financial guidance service and is not the official website of LIC. Insurance products are subject to applicable policy terms and conditions.",
+rights:"All Rights Reserved."
+},
+hi:{
+navPlans:"योजनाएँ",navAbout:"हमारे बारे में",navProcess:"प्रक्रिया",navContact:"संपर्क",
+eyebrow:"आपका परिवार। आपका भविष्य। हमारा मार्गदर्शन।",
+heroLine1:"आपके परिवार के भविष्य की",heroLine2:"सही वित्तीय योजना",
+heroText:"परिवार की सुरक्षा, बच्चों का भविष्य, रिटायरमेंट और संपत्ति निर्माण के लिए व्यक्तिगत वित्तीय मार्गदर्शन।",
+consultation:"मुफ़्त परामर्श",whatsapp:"WhatsApp पर संपर्क करें",
+families:"परिवारों को मार्गदर्शन",claims:"क्लेम रिकॉर्ड*",experience:"वर्षों का अनुभव",
+claimNote:"*यह सलाहकार द्वारा बताया गया पिछला क्लेम रिकॉर्ड है; भविष्य में क्लेम मिलने की गारंटी नहीं।",
+ticker:"परिवार की सुरक्षा • बच्चों का भविष्य • रिटायरमेंट योजना • संपत्ति निर्माण",
+focus:"हमारा उद्देश्य",plansTitle:"जीवन के हर पड़ाव के लिए वित्तीय समाधान",
+plansIntro:"आपके जीवन के हर महत्वपूर्ण लक्ष्य के लिए व्यक्तिगत वित्तीय मार्गदर्शन।",
+familyTitle:"परिवार की सुरक्षा",familyText:"आपके परिवार की सुरक्षा और बीमा संबंधी जरूरतों के लिए व्यक्तिगत मार्गदर्शन।",
+childTitle:"बच्चों के भविष्य की योजना",childText:"बच्चों की शिक्षा और भविष्य के महत्वपूर्ण लक्ष्यों के लिए पहले से योजना बनाएं।",
+retirementTitle:"रिटायरमेंट योजना",retirementText:"सोच-समझकर बनाई गई वित्तीय योजना के साथ रिटायरमेंट की तैयारी करें।",
+wealthTitle:"संपत्ति निर्माण",wealthText:"अपने दीर्घकालीन लक्ष्यों के लिए वित्तीय योजना के विकल्प समझें।",
+incomeTitle:"विशेष आय योजना",incomeText:"अपनी वित्तीय जरूरतों के अनुसार आय योजना के विकल्प समझें।",
+discuss:"इस योजना पर चर्चा करें →",meetAdvisor:"अपने सलाहकार से मिलें",
+aboutTitle:"व्यक्तिगत मार्गदर्शन के साथ वित्तीय योजना",
+aboutText:"Wealth With Sarode का उद्देश्य परिवारों को उनके वित्तीय लक्ष्यों को समझने और उपयुक्त योजना विकल्पों की जानकारी प्राप्त करने में मदद करना है।",
+personalGuidance:"व्यक्तिगत मार्गदर्शन प्राप्त करें →",simpleProcess:"आसान प्रक्रिया",
+journeyTitle:"आपकी वित्तीय योजना का सफर",
+journeyIntro:"विकल्पों को समझने और सोच-समझकर निर्णय लेने की आसान प्रक्रिया।",
+step1Title:"अपने लक्ष्य बताएं",step1Text:"अपनी जरूरतों और भविष्य के वित्तीय लक्ष्यों के बारे में बताएं।",
+step2Title:"विकल्पों को समझें",step2Text:"उपलब्ध विकल्पों और उनकी विशेषताओं को समझें।",
+step3Title:"सोच-समझकर निर्णय लें",step3Text:"अपनी जरूरतों के अनुसार विचार करके निर्णय लें।",
+getInTouch:"संपर्क करें",contactTitle:"आइए, आपके वित्तीय भविष्य की योजना बनाएं",
+contactIntro:"अपनी जरूरत बताएं। हम आपसे संपर्क करके आपकी वित्तीय योजना पर चर्चा करेंगे।",
+phoneLabel:"फ़ोन:",chatWithUs:"हमसे चैट करें",
+requestConsultation:"परामर्श का अनुरोध करें",fullName:"पूरा नाम",
+namePlaceholder:"अपना पूरा नाम लिखें",mobileNumber:"मोबाइल नंबर",
+phonePlaceholder:"10 अंकों का मोबाइल नंबर",interestedIn:"आप किसमें रुचि रखते हैं",
+selectPlan:"योजना चुनें",other:"अन्य",yourMessage:"आपका संदेश",
+messagePlaceholder:"अपनी जरूरत के बारे में बताएं",submitEnquiry:"पूछताछ भेजें",
+footerLine:"आपके परिवार के भविष्य के लिए व्यक्तिगत वित्तीय मार्गदर्शन।",
+disclaimer:"Wealth With Sarode एक स्वतंत्र वित्तीय मार्गदर्शन सेवा है और LIC की आधिकारिक वेबसाइट नहीं है। बीमा उत्पाद लागू पॉलिसी नियमों और शर्तों के अधीन हैं।",
+rights:"सर्वाधिकार सुरक्षित।"
+},
+mr:{
+navPlans:"योजना",navAbout:"आमच्याबद्दल",navProcess:"कार्यपद्धती",navContact:"संपर्क",
+eyebrow:"तुमचे कुटुंब. तुमचे भविष्य. आमचे मार्गदर्शन.",
+heroLine1:"तुमच्या कुटुंबाच्या उज्ज्वल भविष्यासाठी",heroLine2:"योग्य आर्थिक नियोजन",
+heroText:"कुटुंबाचे संरक्षण, मुलांचे भविष्य, निवृत्ती आणि संपत्ती निर्मितीसाठी वैयक्तिक आर्थिक मार्गदर्शन.",
+consultation:"मोफत सल्लामसलत",whatsapp:"WhatsApp वर संपर्क करा",
+families:"कुटुंबांना मार्गदर्शन",claims:"क्लेम नोंद*",experience:"वर्षांचा अनुभव",
+claimNote:"*ही सल्लागाराने सांगितलेली मागील क्लेम नोंद आहे; भविष्यात क्लेम मंजूर होण्याची हमी नाही.",
+ticker:"कुटुंबाचे संरक्षण • मुलांचे भविष्य • निवृत्ती नियोजन • संपत्ती निर्मिती",
+focus:"आमचे लक्ष",plansTitle:"आयुष्याच्या प्रत्येक टप्प्यासाठी आर्थिक उपाय",
+plansIntro:"तुमच्या आयुष्यातील प्रत्येक महत्त्वाच्या ध्येयासाठी वैयक्तिक आर्थिक मार्गदर्शन.",
+familyTitle:"कुटुंबाचे संरक्षण",familyText:"तुमच्या कुटुंबाच्या संरक्षणासाठी आणि विम्याच्या गरजांसाठी वैयक्तिक मार्गदर्शन.",
+childTitle:"मुलांच्या भविष्याचे नियोजन",childText:"मुलांचे शिक्षण आणि भविष्यातील महत्त्वाच्या टप्प्यांसाठी आगाऊ नियोजन करा.",
+retirementTitle:"निवृत्ती नियोजन",retirementText:"विचारपूर्वक आर्थिक नियोजन करून निवृत्तीसाठी तयारी करा.",
+wealthTitle:"संपत्ती निर्मिती",wealthText:"तुमच्या दीर्घकालीन ध्येयांसाठी आर्थिक नियोजनाचे पर्याय जाणून घ्या.",
+incomeTitle:"विशेष उत्पन्न नियोजन",incomeText:"तुमच्या आर्थिक गरजांनुसार उत्पन्न नियोजनाचे पर्याय समजून घ्या.",
+discuss:"या योजनेबद्दल चर्चा करा →",meetAdvisor:"तुमच्या सल्लागाराला भेटा",
+aboutTitle:"वैयक्तिक मार्गदर्शनासह आर्थिक नियोजन",
+aboutText:"Wealth With Sarode कुटुंबांना त्यांची आर्थिक उद्दिष्टे समजून घेण्यासाठी आणि योग्य नियोजन पर्यायांची माहिती मिळवण्यासाठी मदत करण्याचा प्रयत्न करते.",
+personalGuidance:"वैयक्तिक मार्गदर्शन मिळवा →",simpleProcess:"सोपी प्रक्रिया",
+journeyTitle:"तुमचा आर्थिक नियोजनाचा प्रवास",
+journeyIntro:"पर्याय समजून घेऊन विचारपूर्वक निर्णय घेण्यासाठी सोपी प्रक्रिया.",
+step1Title:"तुमची उद्दिष्टे सांगा",step1Text:"तुमच्या गरजा आणि भविष्यातील आर्थिक उद्दिष्टांबद्दल सांगा.",
+step2Title:"पर्याय समजून घ्या",step2Text:"उपलब्ध पर्याय आणि त्यांची वैशिष्ट्ये समजून घ्या.",
+step3Title:"विचारपूर्वक निर्णय घ्या",step3Text:"तुमच्या गरजांनुसार विचार करून निर्णय घ्या.",
+getInTouch:"संपर्क साधा",contactTitle:"चला, तुमच्या आर्थिक भविष्याचे नियोजन करूया",
+contactIntro:"तुमची गरज सांगा. तुमच्या आर्थिक नियोजनाबद्दल चर्चा करण्यासाठी आम्ही तुमच्याशी संपर्क साधू.",
+phoneLabel:"फोन:",chatWithUs:"आमच्याशी चॅट करा",
+requestConsultation:"सल्लामसलतीची विनंती करा",fullName:"पूर्ण नाव",
+namePlaceholder:"तुमचे पूर्ण नाव लिहा",mobileNumber:"मोबाईल क्रमांक",
+phonePlaceholder:"10 अंकी मोबाईल क्रमांक",interestedIn:"तुम्हाला कशात रस आहे",
+selectPlan:"योजना निवडा",other:"इतर",yourMessage:"तुमचा संदेश",
+messagePlaceholder:"तुमच्या गरजांबद्दल सांगा",submitEnquiry:"चौकशी पाठवा",
+footerLine:"तुमच्या कुटुंबाच्या भविष्यासाठी वैयक्तिक आर्थिक मार्गदर्शन.",
+disclaimer:"Wealth With Sarode ही स्वतंत्र आर्थिक मार्गदर्शन सेवा आहे आणि LIC ची अधिकृत वेबसाइट नाही. विमा उत्पादने लागू पॉलिसीच्या अटी व शर्तींच्या अधीन आहेत.",
+rights:"सर्व हक्क राखीव."
+}
+};
+
+const languageSelect=document.getElementById("languageSelect");
+
+function setLanguage(language){
+  const dictionary=translations[language]||translations.hi;
+  document.documentElement.lang=language;
+
+  document.querySelectorAll("[data-i18n]").forEach(element=>{
+    const key=element.getAttribute("data-i18n");
+    if(dictionary[key]) element.textContent=dictionary[key];
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(element=>{
+    const key=element.getAttribute("data-i18n-placeholder");
+    if(dictionary[key]) element.placeholder=dictionary[key];
+  });
+
+  document.title=language==="mr"
+    ?"Wealth With Sarode | आर्थिक मार्गदर्शन"
+    :language==="hi"
+    ?"Wealth With Sarode | वित्तीय मार्गदर्शन"
+    :"Wealth With Sarode | Financial Guidance";
+
+  try{
+    localStorage.setItem("wws-language",language);
+  }catch(error){}
+}
+
+languageSelect.addEventListener("change",event=>{
+  setLanguage(event.target.value);
+});
+
+let savedLanguage="hi";
+try{
+  savedLanguage=localStorage.getItem("wws-language")||"hi";
+}catch(error){}
+
+if(!translations[savedLanguage]) savedLanguage="hi";
+languageSelect.value=savedLanguage;
+setLanguage(savedLanguage);
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* The enquiry form is not connected to a submission service yet.
+   Do not display a false success message. */
+document.getElementById("leadForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  const status=document.getElementById("formStatus");
+  const messages={
+    en:"Thank you. Please contact us directly by WhatsApp or phone to complete your enquiry.",
+    hi:"धन्यवाद। अपनी पूछताछ पूरी करने के लिए कृपया WhatsApp या फ़ोन से सीधे संपर्क करें।",
+    mr:"धन्यवाद. तुमची चौकशी पूर्ण करण्यासाठी कृपया WhatsApp किंवा फोनद्वारे थेट संपर्क साधा."
+  };
+  status.textContent=messages[languageSelect.value]||messages.hi;
+});
+</script>
 
 </body>
 </html>
-
